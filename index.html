@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAJNI KANT IMAGE HOSTING WEB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            --panel-bg: rgba(30, 41, 59, 0.45);
+            --panel-border: rgba(255, 255, 255, 0.08);
+            --accent-primary: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --accent-success: #10b981;
+            --accent-error: #ef4444;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-blur: blur(16px);
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- GLOBAL RESETS --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* --- APP LAYOUT CONTAINER --- */
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 1;
+        }
+
+        /* --- HEADER STYLES --- */
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* --- GLASSMORPHISM CARD COMMON --- */
+        .glass-card {
+            background: var(--panel-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+            transition: var(--transition);
+        }
+
+        /* --- DROPZONE ZONE --- */
+        .dropzone {
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-md);
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.02);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(59, 130, 246, 0.04);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .dropzone i {
+            font-size: 3rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.25rem;
+            text-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .dropzone h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .dropzone p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* --- PREVIEW & UPLOAD SCREEN --- */
+        .preview-container {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .preview-wrapper {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            max-height: 350px;
+            background: rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+        }
+
+        .meta-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .meta-tags span i {
+            margin-right: 0.4rem;
+            color: var(--accent-primary);
+        }
+
+        /* --- BUTTONS SYSTEM --- */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem 1.5rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.7);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            border: 1px solid var(--panel-border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        /* --- PROGRESS & LOADER --- */
+        .upload-stage {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(255,255,255,0.05);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(to right, var(--accent-primary), #60a5fa);
+            border-radius: 10px;
+            transition: width 0.1s ease;
+        }
+
+        /* --- RESULTS OUTPUT LINK SYSTEM --- */
+        .result-container {
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .link-field {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .link-field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-group {
+            display: flex;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+
+        .input-group input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.75rem 1rem;
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            outline: none;
+            text-overflow: ellipsis;
+        }
+
+        .btn-copy {
+            background: rgba(255,255,255,0.05);
+            border: none;
+            border-left: 1px solid var(--panel-border);
+            color: var(--text-main);
+            padding: 0 1.25rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        /* --- RECENT UPLOADS HISTORY --- */
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .history-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 0.25rem;
+        }
+
+        /* Custom Scrollbar for History */
+        .history-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .history-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .history-list::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        .history-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.15);
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius-sm);
+            padding: 0.75rem;
+            gap: 1rem;
+            transition: var(--transition);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .history-item:hover {
+            border-color: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .history-thumb {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: calc(var(--radius-sm) - 4px);
+            background: #000;
+        }
+
+        .history-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .history-details p {
+            font-size: 0.9rem;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.2rem;
+        }
+
+        .history-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--panel-border);
+            color: var(--text-main);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .btn-icon.delete:hover {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--accent-error);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+
+        .empty-history {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        /* --- TOAST NOTIFICATIONS --- */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 9999;
+        }
+
+        .toast {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-left: 4px solid var(--accent-primary);
+            color: #fff;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 280px;
+            transform: translateX(120%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.success { border-left-color: var(--accent-success); }
+        .toast.error { border-left-color: var(--accent-error); }
+
+        /* --- ANIMATION KEYFRAMES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 640px) {
+            body { padding: 1rem 0.5rem; }
+            .glass-card { padding: 1.25rem; }
+            header h1 { font-size: 2rem; }
+            .btn-group, .action-row { flex-direction: column; }
+            .btn { width: 100%; }
+            .toast-container { left: 16px; right: 16px; bottom: 16px; }
+            .toast { min-width: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>PicLink</h1>
+            <p>Convert your images into permanent modern links seamlessly</p>
+        </header>
+
+        <main class="glass-card">
+            
+            <div id="dropzoneContainer">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="fileInput" accept="image/jpeg, image/png, image/webp, image/gif">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Drag & Drop Image Here</h3>
+                    <p>or click to browse from device local storage</p>
+                    <p style="margin-top: 0.5rem; font-size: 0.75rem; opacity: 0.7;">Supports JPG, JPEG, PNG, WEBP, GIF (Max 32MB)</p>
+                </div>
+            </div>
+
+            <div class="preview-container" id="previewContainer">
+                <div class="preview-wrapper">
+                    <img id="imagePreview" class="preview-image" src="" alt="Upload Target Preview">
+                </div>
+                <div class="meta-tags" id="metaTags"></div>
+                <div class="btn-group">
+                    <button class="btn btn-secondary" id="btnCancel"><i class="fa-solid fa-xmark"></i> Cancel</button>
+                    <button class="btn btn-primary" id="btnUpload"><i class="fa-solid fa-rocket"></i> Upload Image</button>
+                </div>
+            </div>
+
+            <div class="upload-stage" id="uploadStage">
+                <div class="spinner"></div>
+                <h4 style="font-weight:600; font-size: 1.1rem;" id="progressText">Uploading to Remote Engine...</h4>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+
+            <div class="result-container" id="resultContainer">
+                
+                <div class="action-row">
+                    <button class="btn btn-primary" id="btnOpenLink" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Image</button>
+                    <button class="btn btn-secondary" id="btnDownloadLink"><i class="fa-solid fa-download"></i> Download</button>
+                </div>
+
+                <div class="link-field">
+                    <label>Direct Link</label>
+                    <div class="input-group">
+                        <input type="text" id="linkDirect" readonly>
+                        <button class="btn-copy" onclick="copyField('linkDirect')"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="link-field">
+                    <label>HTML Image Tag</label>
+                    <div class="input-group">
+                        <input type="text" id="linkHTML" readonly>
+                        <button class="btn-copy" onclick="copyField('linkHTML')"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="link-field">
+                    <label>BBCode Link</label>
+                    <div class="input-group">
+                        <input type="text" id="linkBBCode" readonly>
+                        <button class="btn-copy" onclick="copyField('linkBBCode')"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="link-field">
+                    <label>Markdown Link</label>
+                    <div class="input-group">
+                        <input type="text" id="linkMarkdown" readonly>
+                        <button class="btn-copy" onclick="copyField('linkMarkdown')"><i class="fa-regular fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" id="btnReset" style="margin-top: 0.5rem;"><i class="fa-solid fa-arrow-rotate-left"></i> Upload Another Image</button>
+            </div>
+
+        </main>
+
+        <section class="glass-card">
+            <div class="history-header">
+                <h2>Upload Ledger</h2>
+                <button class="btn btn-danger" id="btnClearHistory" style="padding: 0.5rem 1rem; font-size: 0.85rem;"><i class="fa-solid fa-trash-can"></i> Clear All</button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+        </section>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        /**
+         * --- CONFIGURATION AREA ---
+         * Place your ImgBB configuration environment key right inside standard quotes below.
+         */
+        const IMGBB_API_KEY = "7518bdf567ddb6c6d77c1d41ba6651c4";
+
+        // Global State context management track variables
+        let selectedFile = null;
+        let selectedFileMetadata = {};
+
+        // DOM Element Reference hooks binding mappings
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('fileInput');
+        const dropzoneContainer = document.getElementById('dropzoneContainer');
+        const previewContainer = document.getElementById('previewContainer');
+        const imagePreview = document.getElementById('imagePreview');
+        const metaTags = document.getElementById('metaTags');
+        const uploadStage = document.getElementById('uploadStage');
+        const resultContainer = document.getElementById('resultContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const toastContainer = document.getElementById('toastContainer');
+        const historyList = document.getElementById('historyList');
+
+        // Buttons
+        const btnCancel = document.getElementById('btnCancel');
+        const btnUpload = document.getElementById('btnUpload');
+        const btnReset = document.getElementById('btnReset');
+        const btnClearHistory = document.getElementById('btnClearHistory');
+        const btnOpenLink = document.getElementById('btnOpenLink');
+        const btnDownloadLink = document.getElementById('btnDownloadLink');
+
+        // Result Fields
+        const linkDirect = document.getElementById('linkDirect');
+        const linkHTML = document.getElementById('linkHTML');
+        const linkBBCode = document.getElementById('linkBBCode');
+        const linkMarkdown = document.getElementById('linkMarkdown');
+
+        /* --- APP INIT & RUN TIME --- */
+        document.addEventListener('DOMContentLoaded', () => {
+            initEventListeners();
+            renderHistory();
+        });
+
+        /* --- BINDING EVENTS CORE --- */
+        function initEventListeners() {
+            dropzone.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) processFileSelection(e.target.files[0]);
+            });
+
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('dragover');
+                }, false);
+            });
+
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropzone.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('dragover');
+                }, false);
+            });
+
+            dropzone.addEventListener('drop', (e) => {
+                const dataTransfer = e.dataTransfer;
+                if (dataTransfer.files.length > 0) {
+                    processFileSelection(dataTransfer.files[0]);
+                }
+            });
+
+            btnCancel.addEventListener('click', resetAppWorkspace);
+            btnReset.addEventListener('click', resetAppWorkspace);
+            btnUpload.addEventListener('click', performCloudUploadPipeline);
+            btnClearHistory.addEventListener('click', clearAllHistoryItems);
+        }
+
+        /* --- VALIDATION & CLIENT-PREVIEW PROCESSING AGENT --- */
+        function processFileSelection(file) {
+            const acceptedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+            if (!acceptedTypes.includes(file.type)) {
+                showToast("Invalid format. Please supply a JPG, PNG, WEBP or GIF format file.", "error");
+                return;
+            }
+
+            const maximumLimitBytes = 32 * 1024 * 1024;
+            if (file.size > maximumLimitBytes) {
+                showToast("File limits exceeded! Image file cannot be larger than 32 Megabytes.", "error");
+                return;
+            }
+
+            selectedFile = file;
+
+            const fileReader = new FileReader();
+            fileReader.onload = function(e) {
+                imagePreview.src = e.target.result;
+                
+                const virtualImageEngine = new Image();
+                virtualImageEngine.onload = function() {
+                    selectedFileMetadata = {
+                        name: file.name,
+                        size: formatByteDisplayUnits(file.size),
+                        width: virtualImageEngine.width,
+                        height: virtualImageEngine.height,
+                        mime: file.type
+                    };
+                    
+                    metaTags.innerHTML = `
+                        <span><i class="fa-solid fa-file-signature"></i> ${selectedFileMetadata.name}</span>
+                        <span><i class="fa-solid fa-expand"></i> ${selectedFileMetadata.width} x ${selectedFileMetadata.height} px</span>
+                        <span><i class="fa-solid fa-weight-hanging"></i> ${selectedFileMetadata.size}</span>
+                        <span><i class="fa-solid fa-file-code"></i> ${selectedFileMetadata.mime.toUpperCase()}</span>
+                    `;
+
+                    dropzoneContainer.style.display = 'none';
+                    previewContainer.style.display = 'flex';
+                };
+                virtualImageEngine.src = e.target.result;
+            };
+            fileReader.readAsDataURL(file);
+        }
+
+        /* --- DATA UPLOAD DISPATCH PIPELINE --- */
+        function performCloudUploadPipeline() {
+            if (!selectedFile) return;
+
+            if (!IMGBB_API_KEY || IMGBB_API_KEY === "YOUR_API_KEY") {
+                showToast("Missing API configuration key! Please provision your personal token configurations near top inside the system initialization scripts.", "error");
+                return;
+            }
+
+            previewContainer.style.display = 'none';
+            uploadStage.style.display = 'flex';
+            progressBar.style.width = '0%';
+            progressText.innerText = "Connecting to Remote Hosting Hub server architectures...";
+
+            const packagePayload = new FormData();
+            packagePayload.append('image', selectedFile);
+
+            const xmlHttpRequestClient = new XMLHttpRequest();
+            
+            xmlHttpRequestClient.upload.addEventListener('progress', (e) => {
+                if (e.lengthComputable) {
+                    const completedPercentage = Math.round((e.loaded / e.total) * 100);
+                    progressBar.style.width = completedPercentage + '%';
+                    progressText.innerText = `Transferring assets package: ${completedPercentage}% uploaded`;
+                }
+            });
+
+            xmlHttpRequestClient.onreadystatechange = function() {
+                if (xmlHttpRequestClient.readyState === XMLHttpRequest.DONE) {
+                    if (xmlHttpRequestClient.status === 200) {
+                        try {
+                            const systemServerResult = JSON.parse(xmlHttpRequestClient.responseText);
+                            if (systemServerResult.success) {
+                                renderSuccessfulTransformationResults(systemServerResult.data);
+                            } else {
+                                handleUploadFailureException("ImgBB backend systems rejected request data protocols.");
+                            }
+                        } catch (parseError) {
+                            handleUploadFailureException("Failed to safely resolve remote response protocols structural models.");
+                        }
+                    } else {
+                        handleUploadFailureException(`Server response validation constraints thrown: Code [${xmlHttpRequestClient.status}]`);
+                    }
+                }
+            };
+
+            xmlHttpRequestClient.open('POST', `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, true);
+            xmlHttpRequestClient.send(packagePayload);
+        }
+
+        /* --- TRANSFORMATION ENGINE PROCESSING HANDLERS --- */
+        function renderSuccessfulTransformationResults(responseData) {
+            uploadStage.style.display = 'none';
+            resultContainer.style.display = 'flex';
+            showToast("Asset storage pipeline transformed link nodes successfully!", "success");
+
+            const absoluteSecureUrl = responseData.url;
+            const contextFileName = responseData.title || selectedFileMetadata.name || "Image Asset";
+
+            linkDirect.value = absoluteSecureUrl;
+            linkHTML.value = `<img src="${absoluteSecureUrl}" alt="${contextFileName}" border="0">`;
+            linkBBCode.value = `[url=${absoluteSecureUrl}][img]${absoluteSecureUrl}[/img][/url]`;
+            linkMarkdown.value = `![${contextFileName}](${absoluteSecureUrl})`;
+
+            btnOpenLink.onclick = () => window.open(absoluteSecureUrl, '_blank');
+            
+            btnDownloadLink.onclick = () => {
+                const virtualAnchorNode = document.createElement('a');
+                virtualAnchorNode.href = absoluteSecureUrl;
+                virtualAnchorNode.download = contextFileName;
+                virtualAnchorNode.target = '_blank';
+                document.body.appendChild(virtualAnchorNode);
+                virtualAnchorNode.click();
+                document.body.removeChild(virtualAnchorNode);
+            };
+
+            const trackingHistoryMetadataPackage = {
+                id: 'tx_log_node_' + Date.now(),
+                title: contextFileName,
+                url: absoluteSecureUrl,
+                thumbUrl: responseData.thumb ? responseData.thumb.url : absoluteSecureUrl,
+                sizeDisplay: selectedFileMetadata.size || 'Unspecified size metrics',
+                dimensionsDisplay: `${selectedFileMetadata.width || '?'}x${selectedFileMetadata.height || '?'} px`,
+                timestampFormatted: new Date().toLocaleString()
+            };
+
+            persistLogEntryToLocalStorage(trackingHistoryMetadataPackage);
+        }
+
+        function handleUploadFailureException(exceptionDiagnosticsString) {
+            uploadStage.style.display = 'none';
+            previewContainer.style.display = 'flex';
+            showToast(`Execution failure aborted: ${exceptionDiagnosticsString}`, "error");
+        }
+
+        /* --- LOCAL STORAGE MANAGEMENT --- */
+        function persistLogEntryToLocalStorage(metadataRecord) {
+            let operationalHistoryArray = [];
+            try {
+                const storedLocalCacheString = localStorage.getItem('piclink_history_cache');
+                if (storedLocalCacheString) operationalHistoryArray = JSON.parse(storedLocalCacheString);
+            } catch(ex) {
+                operationalHistoryArray = [];
+            }
+
+            operationalHistoryArray.unshift(metadataRecord);
+            localStorage.setItem('piclink_history_cache', JSON.stringify(operationalHistoryArray));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            let entriesList = [];
+            try {
+                const rawCacheCollection = localStorage.getItem('piclink_history_cache');
+                if (rawCacheCollection) entriesList = JSON.parse(rawCacheCollection);
+            } catch(e) {
+                entriesList = [];
+            }
+
+            if (!entriesList || entriesList.length === 0) {
+                historyList.innerHTML = `<div class="empty-history"><i class="fa-solid fa-folder-open" style="display:block; font-size:2rem; margin-bottom:0.5rem; opacity:0.5;"></i>No historic uploads track found within active localized instances sessions.</div>`;
+                return;
+            }
+
+            historyList.innerHTML = '';
+            entriesList.forEach(item => {
+                const componentItemNodeCard = document.createElement('div');
+                componentItemNodeCard.className = 'history-item';
+                componentItemNodeCard.innerHTML = `
+                    <img class="history-thumb" src="${item.thumbUrl}" alt="Thumbnail Listing View" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'50\' height=\'50\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23334155\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'><rect x=\'3\' y=\'3\' width=\'18\' height=\'18\' rx=\'2\' ry=\'2\'/><circle cx=\'8.5\' cy=\'8.5\' r=\'1.5\'/><polyline points=\'21 15 16 10 5 21\'/></svg>'">
+                    <div class="history-details">
+                        <p title="${item.title}">${item.title}</p>
+                        <div class="history-meta">
+                            <span><i class="fa-solid fa-clock"></i> ${item.timestampFormatted}</span>
+                            <span><i class="fa-solid fa-expand"></i> ${item.dimensionsDisplay}</span>
+                        </div>
+                    </div>
+                    <div class="history-actions">
+                        <button class="btn-icon" onclick="copyDirectStringTextExplicit('${item.url}')" title="Copy Direct URL"><i class="fa-regular fa-copy"></i></button>
+                        <button class="btn-icon" onclick="window.open('${item.url}', '_blank')" title="View Image Target External"><i class="fa-solid fa-eye"></i></button>
+                        <button class="btn-icon delete" onclick="deleteHistoryElementNode('${item.id}')" title="Remove Entry"><i class="fa-solid fa-trash"></i></button>
+                    </div>
+                `;
+                historyList.appendChild(componentItemNodeCard);
+            });
+        }
+
+        function deleteHistoryElementNode(targetNodeIdentifierId) {
+            try {
+                const internalTargetCacheLogs = JSON.parse(localStorage.getItem('piclink_history_cache') || '[]');
+                const filteringPostProcessingInstancesCollection = internalTargetCacheLogs.filter(element => element.id !== targetNodeIdentifierId);
+                localStorage.setItem('piclink_history_cache', JSON.stringify(filteringPostProcessingInstancesCollection));
+                renderHistory();
+                showToast("Log listing entry deleted successfully from interface view.", "success");
+            } catch (ex) {
+                showToast("Process failure metrics encountered updating data layers.", "error");
+            }
+        }
+
+        function clearAllHistoryItems() {
+            if (confirm("Are you sure you want to permanently delete all upload history from this browser storage session?")) {
+                localStorage.removeItem('piclink_history_cache');
+                renderHistory();
+                showToast("Cleared history tracking indexes completely.", "success");
+            }
+        }
+
+        /* --- GLOBAL APPLICATION HELPER UTILITIES SYSTEMS --- */
+        function resetAppWorkspace() {
+            selectedFile = null;
+            selectedFileMetadata = {};
+            fileInput.value = '';
+            imagePreview.src = '';
+            metaTags.innerHTML = '';
+            
+            uploadStage.style.display = 'none';
+            resultContainer.style.display = 'none';
+            previewContainer.style.display = 'none';
+            dropzoneContainer.style.display = 'block';
+        }
+
+        function formatByteDisplayUnits(computedBytesMetricsCount) {
+            if (computedBytesMetricsCount === 0) return '0 Bytes';
+            const allocationScalingFactorKiloBytesRatio = 1024;
+            const dataSystemSizingScaleLabelsStringsAbbreviationTagsArray = ['Bytes', 'KB', 'MB', 'GB'];
+            const targetScalingPointerLogIndexCalculatedMathRatioValue = Math.floor(Math.log(computedBytesMetricsCount) / Math.log(allocationScalingFactorKiloBytesRatio));
+            return parseFloat((computedBytesMetricsCount / Math.pow(allocationScalingFactorKiloBytesRatio, targetScalingPointerLogIndexCalculatedMathRatioValue)).toFixed(2)) + ' ' + dataSystemSizingScaleLabelsStringsAbbreviationTagsArray[targetScalingPointerLogIndexCalculatedMathRatioValue];
+        }
+
+        function copyField(targetInputFieldDomNodeIdElementLinkReferenceKey) {
+            const domTargetElementFieldNode = document.getElementById(targetInputFieldDomNodeIdElementLinkReferenceKey);
+            if (!domTargetElementFieldNode) return;
+            copyDirectStringTextExplicit(domTargetElementFieldNode.value);
+        }
+
+        /**
+         * --- FOOLPROOF CLIPBOARD ENGINE ---
+         * Patched with an ultra-reliable, mobile-optimized programmatic text selection bridge.
+         */
+        function copyDirectStringTextExplicit(targetStringSourceValueTextStream) {
+            if (!targetStringSourceValueTextStream) return;
+            
+            // Try modern Navigator Clipboard API first
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(targetStringSourceValueTextStream).then(() => {
+                    showToast("Copied text data to clipboard successfully!", "success");
+                    return;
+                }).catch(() => {
+                    executeFallbackCopyRoutines(targetStringSourceValueTextStream);
+                });
+            } else {
+                // Instantly execute robust mobile fallback if Clipboard API is explicitly unavailable
+                executeFallbackCopyRoutines(targetStringSourceValueTextStream);
+            }
+        }
+
+        function executeFallbackCopyRoutines(textToCopy) {
+            try {
+                // Instantiate a completely viewable but unobtrusive textarea framework element block
+                const fallbackVirtualTextAreaAllocationContainer = document.createElement("textarea");
+                fallbackVirtualTextAreaAllocationContainer.value = textToCopy;
+                
+                // Prevent screen scrolling bugs when focusing elements on mobile devices
+                fallbackVirtualTextAreaAllocationContainer.style.position = "fixed"; 
+                fallbackVirtualTextAreaAllocationContainer.style.top = "0";
+                fallbackVirtualTextAreaAllocationContainer.style.left = "0";
+                fallbackVirtualTextAreaAllocationContainer.style.width = "2em";
+                fallbackVirtualTextAreaAllocationContainer.style.height = "2em";
+                fallbackVirtualTextAreaAllocationContainer.style.padding = "0";
+                fallbackVirtualTextAreaAllocationContainer.style.border = "none";
+                fallbackVirtualTextAreaAllocationContainer.style.outline = "none";
+                fallbackVirtualTextAreaAllocationContainer.style.boxShadow = "none";
+                fallbackVirtualTextAreaAllocationContainer.style.background = "transparent";
+                
+                document.body.appendChild(fallbackVirtualTextAreaAllocationContainer);
+                
+                // Native mobile cross-platform text highlighting focus mechanics
+                fallbackVirtualTextAreaAllocationContainer.focus();
+                fallbackVirtualTextAreaAllocationContainer.select();
+                fallbackVirtualTextAreaAllocationContainer.setSelectionRange(0, 99999); // Force selection on mobile iOS devices
+
+                const transactionalExecutionStateCopyStatusResult = document.execCommand('copy');
+                document.body.removeChild(fallbackVirtualTextAreaAllocationContainer);
+                
+                if (transactionalExecutionStateCopyStatusResult) {
+                    showToast("Copied text data to clipboard successfully!", "success");
+                } else {
+                    showToast("Copy permission denied or unsupported by this client layout interface context.", "error");
+                }
+            } catch (err) {
+                showToast("System failed to interact with runtime clipboard frameworks.", "error");
+            }
+        }
+
+        function showToast(displayNotificationContentMessageStringMessageText, notificationTypeClassificationDesignTypeTag = "success") {
+            const interactiveToastComponentNotificationElementNode = document.createElement('div');
+            interactiveToastComponentNotificationElementNode.className = `toast ${notificationTypeClassificationDesignTypeTag}`;
+            
+            let decorativeIconClassRepresentationTypeStringTag = "fa-circle-check";
+            if (notificationTypeClassificationDesignTypeTag === "error") {
+                decorativeIconClassRepresentationTypeStringTag = "fa-circle-exclamation";
+            }
+
+            interactiveToastComponentNotificationElementNode.innerHTML = `
+                <i class="fa-solid ${decorativeIconClassRepresentationTypeStringTag}"></i>
+                <span>${displayNotificationContentMessageStringMessageText}</span>
+            `;
+
+            toastContainer.appendChild(interactiveToastComponentNotificationElementNode);
+
+            setTimeout(() => {
+                interactiveToastComponentNotificationElementNode.classList.add('show');
+            }, 50);
+
+            setTimeout(() => {
+                interactiveToastComponentNotificationElementNode.classList.remove('show');
+                setTimeout(() => {
+                    if (interactiveToastComponentNotificationElementNode.parentNode === toastContainer) {
+                        toastContainer.removeChild(interactiveToastComponentNotificationElementNode);
+                    }
+                }, 400);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
